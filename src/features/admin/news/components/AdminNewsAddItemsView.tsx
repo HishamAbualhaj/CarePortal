@@ -47,7 +47,7 @@ export default function AdminNewsAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="title"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Title"
           onChange={handleChange}
@@ -61,7 +61,7 @@ export default function AdminNewsAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="subtitle"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Subtitle"
           onChange={handleChange}
@@ -75,7 +75,7 @@ export default function AdminNewsAddItemsView({
       item: (inputData: string, handleChange) => (
         <Textarea
           id="description"
-          className="bg-gray-100 border-none min-h-[250px]"
+          className="border-gray-300 bg-white min-h-[250px]"
           placeholder="Description"
           onChange={handleChange}
           value={inputData}

@@ -18,7 +18,7 @@ export default function AdminMessagesEditItemsView({
           id="reply"
           onChange={handleChange}
           value={inputData}
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           placeholder="Message"
         />
       ),

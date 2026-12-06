@@ -1,9 +1,7 @@
+import ImageUpload from "@/components/ui/ImageUpload";
 import { Input, Select } from "@/components/ui/Input";
 import type useAdminUsersAddItems from "@/hooks/useAdminUsersAddItems";
 import { formUser as formData, FormItem } from "@/types/adminTypes";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 export type AdminUsersAddItemsViewProps = Parameters<
   typeof useAdminUsersAddItems
 >[0] &
@@ -18,27 +16,12 @@ export default function AdminUsersAddItemsView({
       key: "image_url",
       text: "Image",
       item: (inputData: string, handleChange) => (
-        <div className="relative">
-          <Input
-            id="image_url"
-            className="absolute left-0 h-full w-full opacity-0"
-            type="file"
-            onChange={handleChange}
-          />
-          {tempImageUrl ? (
-            <Image
-              alt="user profile"
-              width={200}
-              height={200}
-              src={tempImageUrl}
-            />
-          ) : (
-            <FontAwesomeIcon
-              className="text-8xl bg-gray-300 text-gray-400 p-4"
-              icon={faUser}
-            />
-          )}
-        </div>
+        <ImageUpload
+          id="image_url"
+          src={tempImageUrl || inputData}
+          fileName={formData.fileName}
+          onChange={handleChange}
+        />
       ),
     },
     {
@@ -47,7 +30,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="name"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Name"
           value={inputData}
@@ -61,7 +44,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="email"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Email"
           value={inputData}
@@ -75,7 +58,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="password"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="password"
           placeholder="Password"
           value={inputData}
@@ -89,7 +72,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="confirmPassword"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="password"
           placeholder="Confirm password"
           value={inputData}
@@ -103,7 +86,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="mobile"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Mobile"
           value={inputData}
@@ -117,7 +100,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="gender"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -132,7 +115,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="status"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -147,7 +130,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="date"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="date"
           value={inputData}
           onChange={handleChange}
@@ -160,7 +143,7 @@ export default function AdminUsersAddItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="diseases"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >

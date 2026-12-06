@@ -1,9 +1,7 @@
+import ImageUpload from "@/components/ui/ImageUpload";
 import { Input, Select } from "@/components/ui/Input";
 import type useAdminUsersEditItems from "@/hooks/useAdminUsersEditItems";
 import { formUser as formData, FormItem } from "@/types/adminTypes";
-import { faUser } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Image from "next/image";
 export type AdminUsersEditItemsViewProps = Parameters<
   typeof useAdminUsersEditItems
 >[0] &
@@ -18,29 +16,12 @@ export default function AdminUsersEditItemsView({
       key: "image_url",
       text: "Image",
       item: (inputData: string, handleChange) => (
-        <div className="relative">
-          <Input
-            id="image_url"
-            className="absolute left-0 h-full w-full opacity-0"
-            type="file"
-            onChange={handleChange}
-          />
-          {tempImageUrl ? (
-            <Image
-              alt="news image"
-              width={200}
-              height={200}
-              src={tempImageUrl}
-            />
-          ) : inputData ? (
-            <Image alt="news image" width={200} height={200} src={inputData} />
-          ) : (
-            <FontAwesomeIcon
-              className="text-8xl bg-gray-300 text-gray-400 p-4"
-              icon={faUser}
-            />
-          )}
-        </div>
+        <ImageUpload
+          id="image_url"
+          src={tempImageUrl || inputData}
+          fileName={formData.fileName}
+          onChange={handleChange}
+        />
       ),
     },
     {
@@ -49,7 +30,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="name"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Name"
           value={inputData}
@@ -63,7 +44,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="email"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Email"
           value={inputData}
@@ -77,7 +58,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="mobile"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Mobile"
           value={inputData}
@@ -91,7 +72,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="gender"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -106,7 +87,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="status"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -121,7 +102,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Input
           id="date"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="date"
           value={inputData}
           onChange={handleChange}
@@ -134,7 +115,7 @@ export default function AdminUsersEditItemsView({
       item: (inputData: string, handleChange) => (
         <Select
           id="diseases"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >

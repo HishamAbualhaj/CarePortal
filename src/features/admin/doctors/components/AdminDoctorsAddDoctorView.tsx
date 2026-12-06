@@ -54,7 +54,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="name"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Name"
           value={inputData}
@@ -68,7 +68,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="email"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Email"
           value={inputData}
@@ -82,7 +82,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="password"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="password"
           placeholder="Password"
           value={inputData}
@@ -96,7 +96,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="confirmPassword"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="password"
           placeholder="Confirm password"
           value={inputData}
@@ -110,7 +110,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="mobile"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Mobile"
           value={inputData}
@@ -124,7 +124,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Select
           id="specialization"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -143,7 +143,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="yearsofexperience"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="number"
           placeholder="Years of Experience"
           value={inputData}
@@ -159,7 +159,7 @@ export default function AdminDoctorsAddDoctorView({
           id="gender"
           value={inputData}
           onChange={handleChange}
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
         >
           <option value="Male">Male</option>
           <option value="Female">Female</option>
@@ -172,7 +172,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Select
           id="city"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           value={inputData}
           onChange={handleChange}
         >
@@ -191,7 +191,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="date"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="date"
           onChange={handleChange}
           value={inputData}
@@ -204,7 +204,7 @@ export default function AdminDoctorsAddDoctorView({
       item: (inputData: string, handleChange) => (
         <Input
           id="country_graduation"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           type="text"
           placeholder="Country of graduation"
           onChange={handleChange}
@@ -219,7 +219,7 @@ export default function AdminDoctorsAddDoctorView({
         <Textarea
           id="desc"
           placeholder="Description"
-          className="bg-gray-100 border-none"
+          className="border-gray-300 bg-white"
           onChange={handleChange}
           value={inputData}
         />

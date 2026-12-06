@@ -9,7 +9,7 @@ export const Items: FormItem<formAppointment, keyof formAppointment>[] = [
         id="doctor_id"
         onChange={handleChange}
         value={inputData}
-        className="bg-gray-100 border-none"
+        className="border-gray-300 bg-white"
       >
         <option value="">Select Doctor</option>
         {data?.map((item, i) => (
@@ -28,7 +28,7 @@ export const Items: FormItem<formAppointment, keyof formAppointment>[] = [
         id="date"
         onChange={handleChange}
         value={inputData}
-        className="bg-gray-100 border-none"
+        className="border-gray-300 bg-white"
         type="date"
         placeholder="Date of appointment"
       />
@@ -42,7 +42,7 @@ export const Items: FormItem<formAppointment, keyof formAppointment>[] = [
         id="time"
         onChange={handleChange}
         value={inputData}
-        className="bg-gray-100 border-none"
+        className="border-gray-300 bg-white"
         type="text"
         placeholder="Date of appointment"
       />
@@ -58,7 +58,7 @@ export const ItemsDoctor: FormItem<formAppointment, keyof formAppointment>[] = [
         id="date"
         onChange={handleChange}
         value={inputData}
-        className="bg-gray-100 border-none"
+        className="border-gray-300 bg-white"
         type="date"
         placeholder="Date of appointment"
       />
@@ -72,7 +72,7 @@ export const ItemsDoctor: FormItem<formAppointment, keyof formAppointment>[] = [
         id="time"
         onChange={handleChange}
         value={inputData}
-        className="bg-gray-100 border-none"
+        className="border-gray-300 bg-white"
         type="text"
         placeholder="Date of appointment"
       />
