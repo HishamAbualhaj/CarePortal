@@ -1,20 +1,20 @@
-import React from "react";
-import Title from "../../ui/Title";
 import {
-  faBrain,
-  faBone,
-  faRibbon,
-  faEarListen,
-  faEye,
-  faHeartbeat,
-  faLungs,
-  faFlask,
-  faBowlFood,
-  faToilet,
-  faHandSparkles,
-  faVenus,
+	faBone,
+	faBowlFood,
+	faBrain,
+	faEarListen,
+	faEye,
+	faFlask,
+	faHandSparkles,
+	faHeartbeat,
+	faLungs,
+	faRibbon,
+	faToilet,
+	faVenus,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
+import Title from "../../ui/Title";
 function Sections() {
   const sections = [
     { key: 1, text: "Neurology", icon: faBrain },
@@ -32,16 +32,17 @@ function Sections() {
   ];
   return (
     <div className="mx-auto max-w-[992px] text-center px-5">
-      <Title title="always caring" subtitle="" />
-      <div className="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 mt-8">
+      <Title title="care for every chapter" subtitle="Find the care you need." />
+      <div className="mt-9 grid grid-cols-4 gap-3 max-sm:grid-cols-2">
         {sections.map((section) => (
-          <div
+          <Link
+            href="/doctors"
             key={section.key}
-            className="flex flex-col gap-3 justify-center items-center border border-gray-300 p-12 text-blue-900"
+            className="flex min-h-[135px] flex-col items-center justify-center gap-[15px] rounded-xl border border-gray-200 bg-white px-3 py-6 text-xs transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-main motion-reduce:transform-none [&_svg]:h-[25px] [&_svg]:w-[30px] [&_svg]:text-blue-400"
           >
             <FontAwesomeIcon className="text-lg text-cyan-500" icon={section.icon} />
             {section.text}
-          </div>
+          </Link>
         ))}
       </div>
     </div>

@@ -1,16 +1,14 @@
 "use client";
 import Button from "@/components/ui/Button";
+import Popup from "@/components/ui/Popup";
 import Table from "@/components/ui/Table";
+import { adminPanelProps, PopupProps } from "@/types/AdminPanelProps";
 import {
-  faArrowLeft,
-  faArrowRight,
-  faFilter,
-  faPlus,
+	faFilter,
+	faPlus
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { ReactNode, useEffect, useState } from "react";
-import Popup from "@/components/ui/Popup";
-import { adminPanelProps, PopupProps } from "@/types/AdminPanelProps";
+import React, { useState } from "react";
 function AdminPanel({
   columns,
   customAction,
@@ -47,11 +45,12 @@ function AdminPanel({
             popupActionText={mainPopup?.popupActionText}
             popupAction={mainPopup?.popupAction}
             setPopup={setPopUp}
+            isPending={isPending}
           />
         )}
-        <div className="bg-white p-5 pt-0 shadow-main rounded-md">
+        <div className="bg-white p-5 pt-0 shadow-main rounded-2xl border border-gray-200">
           <div className="flex flex-col">
-            <div className="flex items-center justify-between py-5">
+            <div className="flex flex-wrap gap-4 items-center justify-between py-5">
               <div className="text-black font-bold text-xl">{panelTitle}</div>
 
               {btnText && (
@@ -65,7 +64,9 @@ function AdminPanel({
               )}
             </div>
 
-            <div
+            <button
+              type="button"
+              aria-expanded={filter}
               onClick={() => {
                 setFilter(!filter);
               }}
@@ -73,9 +74,9 @@ function AdminPanel({
             >
               <div className="px-5 py-2 cursor-pointer rounded-md text-lg bg-gray-200 text-gray-800 flex gap-2 items-center">
                 <FontAwesomeIcon icon={faFilter} />
-                filter
+                Filters
               </div>
-            </div>
+            </button>
             {filter && (
               <div className="flex max-md:flex-col gap-4 pb-5">
                 {filterContent && filterContent(handleChange)}
@@ -96,18 +97,9 @@ function AdminPanel({
                 isPending={isPending}
               />
             </div>
-            <div className="flex justify-end pt-5">
-              <div className="flex items-center gap-2">
-                <div className="bg-gray-100 px-4 py-2 text-gray-600 rounded-md">
-                  <FontAwesomeIcon icon={faArrowLeft} />
-                </div>
-                <div className="font-bold bg-blue-400 text-white px-4 py-2 rounded-md">
-                  1
-                </div>
-                <div className="bg-gray-100 px-4 py-2 text-gray-600 rounded-md">
-                  <FontAwesomeIcon icon={faArrowRight} />
-                </div>
-              </div>
+            <div className="flex justify-between gap-4 border-t border-gray-200 pt-5 text-xs text-gray-600">
+              <span>{data.length} {data.length === 1 ? "record" : "records"}</span>
+              <span>CarePortal management</span>
             </div>
           </div>
         </div>

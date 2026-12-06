@@ -1,4 +1,3 @@
-import React from "react";
 
 interface titleProps {
   title: string;
@@ -7,8 +6,8 @@ interface titleProps {
 function Title({ title, subtitle }: titleProps) {
   return (
     <>
-      <div className="text-cyan-500 uppercase text-2xl">{title}</div>
-      <div className="text-blue-900 font-bold text-4xl mt-3">{subtitle}</div>
+      <div className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-blue-400">{title}</div>
+      {subtitle && <h2 className="mt-3 text-[clamp(28px,3.2vw,42px)] leading-[1.2] font-medium tracking-[-0.045em] text-blue-900">{subtitle}</h2>}
     </>
   );
 }

@@ -1,4 +1,11 @@
-import { faBone, faDna, faHandSparkles, faHeartPulse, faNotesMedical, faTint } from "@fortawesome/free-solid-svg-icons";
+import {
+	faBone,
+	faDna,
+	faHandSparkles,
+	faHeartPulse,
+	faNotesMedical,
+	faTint,
+} from "@fortawesome/free-solid-svg-icons";
 
 const sections = [
   {

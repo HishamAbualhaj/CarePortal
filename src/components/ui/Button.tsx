@@ -1,32 +1,7 @@
-import React, { ReactNode } from "react";
-
-interface buttonProps {
-  text?: string;
-  type?: string;
-  size?: string;
-  onClick?: () => void;
-  icon?: ReactNode;
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "onClick"> {
+  onClick?: () => void; text?: string; type?: "default" | "close"; htmlType?: "button" | "submit" | "reset"; size?: "normal" | "large"; icon?: ReactNode;
 }
-function Button({
-  text = "Submit",
-  type = "default",
-  size = "normal",
-  onClick,
-  icon,
-}: buttonProps) {
-  return (
-    <div
-      onClick={onClick}
-      className={`bg-blue-400 hover:bg-blue-500 
-        ${type === "close" ? "bg-gray-200 !text-black hover:bg-gray-300" : ""}
-        ${size === "normal" ? "py-2 px-4" : ""} ${
-        size === "large" ? "py-3 px-6 text-xl" : ""
-      } py-2 px-4 rounded-md text-center text-white cursor-pointer flex items-center gap-2 justify-center`}
-    >
-      {icon}
-      {text}
-    </div>
-  );
+export default function Button({ text = "Submit", type = "default", htmlType = "button", size = "normal", icon, className = "", children, ...props }: ButtonProps) {
+  return <button {...props} type={htmlType} className={`flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-center text-sm font-medium transition active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${type === "close" ? "bg-gray-100 text-gray-700 hover:bg-gray-200" : "bg-blue-400 text-white hover:bg-blue-600"} ${size === "large" ? "px-6 py-4 text-base" : ""} ${className}`}>{icon}{children || text}</button>;
 }
-
-export default Button;

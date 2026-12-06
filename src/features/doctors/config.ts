@@ -1,0 +1,61 @@
+export const doctorFilters: {
+  id: "country" | "speciality" | "gender";
+  text: string;
+  options: string[];
+}[] = [
+  {
+    id: "country",
+    text: "Country",
+    options: [
+      "Algeria",
+      "Bahrain",
+      "Comoros",
+      "Djibouti",
+      "Egypt",
+      "Iraq",
+      "Jordan",
+      "Kuwait",
+      "Lebanon",
+      "Libya",
+      "Mauritania",
+      "Morocco",
+      "Oman",
+      "Palestine",
+      "Qatar",
+      "Saudi Arabia",
+      "Somalia",
+      "Sudan",
+      "Syria",
+      "Tunisia",
+      "United Arab Emirates",
+      "Yemen",
+      "Western Sahara",
+    ],
+  },
+  {
+    id: "speciality",
+    text: "Speciality",
+    options: [
+      "Cardiology",
+      "Neurology",
+      "Dermatology",
+      "Pediatrics",
+      "Psychiatry",
+      "Orthopedics",
+      "Gastroenterology",
+      "Oncology",
+      "Endocrinology",
+      "Pulmonology",
+      "Urology",
+      "Nephrology",
+      "Ophthalmology",
+      "Obstetrics and Gynecology",
+      "Rheumatology",
+    ],
+  },
+  {
+    id: "gender",
+    text: "Gender",
+    options: ["Male", "Female"],
+  },
+];

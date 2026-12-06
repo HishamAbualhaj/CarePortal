@@ -1,8 +1,1 @@
-import React from "react";
-import ClientDoctors from "./ClientDoctors";
-
-function page() {
-  return <ClientDoctors />;
-}
-
-export default page;
+export { default } from "@/features/admin/doctors/containers/AdminDoctorsContainer";

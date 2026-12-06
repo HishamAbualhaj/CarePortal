@@ -1,10 +1,10 @@
 "use client";
-import React, { ReactNode, useEffect, useState } from "react";
+import { useState } from "react";
 
-import { tableProps, colType } from "@/types/TableTypes";
-import Popup from "./Popup";
 import { PopupProps } from "@/types/AdminPanelProps";
+import { colType, tableProps } from "@/types/TableTypes";
 import Image from "next/image";
+import Popup from "./Popup";
 
 function Table({
   columns,
@@ -27,13 +27,14 @@ function Table({
           isPending={isPending}
         />
       )}
-      <table className="border border-collapse w-full">
+      <div className="w-full overflow-x-auto rounded-xl border border-gray-200">
+      <table className="w-full border-collapse bg-white text-left text-[13px] [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-gray-200 [&_th]:bg-[#eff5f1] [&_th]:p-4 [&_th]:text-[11px] [&_th]:font-semibold [&_th]:tracking-wider [&_th]:whitespace-nowrap [&_th]:text-[#536b5e] [&_th]:uppercase [&_td]:max-w-[400px] [&_td]:border-b [&_td]:border-[#edf1ed] [&_td]:px-4 [&_td]:py-[17px] [&_td]:break-words [&_tbody_tr:hover]:bg-[#f7faf7]">
         <thead>
           <tr>
             {columns.map((column: colType, i: number) => (
               <th
                 key={i}
-                className="font-normal border border-gray-300 p-3 bg-gray-300/30"
+                scope="col"
               >
                 {column.label}
               </th>
@@ -50,7 +51,7 @@ function Table({
                     col.key === "action" ? null : (
                       <td
                         key={i}
-                        className="text-wrap max-w-[400px] border border-gray-300 p-5"
+                        className="text-wrap"
                       >
                         {col.key === "image_url" ? (
                           item[col.key] ? (
@@ -70,7 +71,7 @@ function Table({
                     )
                   )}
                   {customAction && (
-                    <td className="border border-gray-300 p-5">
+                    <td>
                       {customAction(item, setPopUp, popup)}
                     </td>
                   )}
@@ -79,8 +80,9 @@ function Table({
             })}
         </tbody>
       </table>
+      </div>
       {!Boolean(data.length) && (
-        <div className="text-center text-lg mt-10">No Data Found</div>
+        <div className="rounded-xl border border-dashed border-gray-200 bg-white px-6 py-[50px] text-center text-sm text-gray-600">No records to display yet.</div>
       )}
     </>
   );

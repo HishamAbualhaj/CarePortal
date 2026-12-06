@@ -1,8 +1,1 @@
-import React from "react";
-import ClientUsers from "./users/ClientUsers";
-
-function page() {
-  return <ClientUsers  />;
-}
-
-export default page;
+export { default } from "@/features/admin/users/containers/AdminUsersContainer";

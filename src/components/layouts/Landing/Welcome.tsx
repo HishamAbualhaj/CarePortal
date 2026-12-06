@@ -1,4 +1,3 @@
-import React from "react";
 import Title from "../../ui/Title";
 
 function Welcome() {
@@ -6,18 +5,15 @@ function Welcome() {
     <>
       <div className="max-w-[992px] mx-auto text-center">
         <Title
-          title="welcome to meddical"
-          subtitle="A Great Place to Receive Care"
+          title="welcome to careportal"
+          subtitle="Good care starts with a connection."
         />
-        <div className="max-w-[800px] mx-auto text-center text-gray-600 text-xl mt-5 leading-[30px]">
-          Welcome to our medical site, where you can find reliable and
-          up-to-date information on a wide range of health topics, from
-          preventive care to complex medical conditions. Our goal is to provide
-          you with the resources and tools you need to make informed decisions
-          about your health and well-being
+        <div className="mx-auto mt-[22px] max-w-[700px] text-[15px] leading-[1.9] text-gray-600">
+          Taking care of your health should feel a little easier. From your first
+          checkup to finding the right specialist, we help you take the next step
+          with information, support, and care that fits your life.
         </div>
 
-        <div className="img-section py-10"></div>
       </div>
     </>
   );
