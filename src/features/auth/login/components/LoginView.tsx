@@ -15,6 +15,8 @@ export default function LoginView({
   isPending,
   submit,
   reset,
+  adminCredentials,
+  fillAdminCredentials,
 }: LoginViewProps) {
   return (
     <AuthLayout>
@@ -27,6 +29,32 @@ export default function LoginView({
         <p className="mt-3 text-sm leading-7 text-gray-600">
           Sign in to manage your appointments and stay connected to your care.
         </p>
+        <section
+          aria-labelledby="admin-credentials-title"
+          className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
+        >
+          <h2 id="admin-credentials-title" className="text-sm font-medium text-blue-900">
+            Admin credentials
+          </h2>
+          <dl className="mt-3 space-y-2 text-sm">
+            <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
+              <dt className="text-gray-600">Email</dt>
+              <dd className="break-all font-medium text-blue-900">{adminCredentials.email}</dd>
+            </div>
+            <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
+              <dt className="text-gray-600">Password</dt>
+              <dd className="font-medium text-blue-900">{adminCredentials.password}</dd>
+            </div>
+          </dl>
+          <button
+            type="button"
+            onClick={fillAdminCredentials}
+            disabled={isPending || resetPending}
+            className="mt-4 min-h-11 w-full cursor-pointer rounded-lg border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-blue-500 transition hover:border-blue-400 hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Use admin credentials
+          </button>
+        </section>
         <div className="mt-6 space-y-4">
           {feedback && <Alert {...feedback} />}
           {(["email", "password"] as const).map((id) => (

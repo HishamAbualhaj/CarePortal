@@ -1,4 +1,5 @@
 "use client";
+import { adminCredentials } from "@/features/auth/login/config";
 import { ApiError, errorMessage } from "@/lib/api-error";
 import { notify } from "@/lib/notifications";
 import { loginSchema } from "@/lib/validation/schemas";
@@ -40,6 +41,13 @@ export default function useLogin() {
     const values = form.validate();
     if (values) login.mutate(values);
   };
+  const fillAdminCredentials = () => {
+    if (login.isPending || resetPending) return;
+    form.changeField("email", adminCredentials.email);
+    form.changeField("password", adminCredentials.password);
+    form.setErrors({});
+    setFeedback(null);
+  };
   const reset = async () => {
     const parsed = loginSchema.shape.email.safeParse(form.values.email);
     if (!parsed.success) {
@@ -74,5 +82,7 @@ export default function useLogin() {
     isPending: login.isPending,
     submit,
     reset,
+    adminCredentials,
+    fillAdminCredentials,
   };
 }
