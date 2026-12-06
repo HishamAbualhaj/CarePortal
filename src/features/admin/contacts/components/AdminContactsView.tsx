@@ -7,6 +7,7 @@ import type useAdminContacts from "@/hooks/useAdminContacts";
 export type AdminContactsViewProps = ReturnType<typeof useAdminContacts>;
 export default function AdminContactsView({
   records,
+  isLoadingData,
   isFetching,
   setFilterData,
   applyFilters,
@@ -16,12 +17,9 @@ export default function AdminContactsView({
   return (
     <>
       <div className="mt-5">
-        {isFetching && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
         <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetching && !isLoadingData}
           columns={[
             { key: "id", label: "No." },
             { key: "patient", label: "Patient" },

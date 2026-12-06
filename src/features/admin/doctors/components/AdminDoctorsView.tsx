@@ -7,6 +7,7 @@ export type AdminDoctorsViewProps = ReturnType<typeof useAdminDoctors> & {
 };
 export default function AdminDoctorsView({
   records,
+  isLoadingData,
   setFilterData,
   applyFilters,
   addData,
@@ -20,12 +21,9 @@ export default function AdminDoctorsView({
   return (
     <>
       <div className="mt-5">
-        {isFetchingData && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
         <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetchingData && !isLoadingData}
           columns={[
             { key: "id", label: "No." },
             { key: "image_url", label: "Image" },

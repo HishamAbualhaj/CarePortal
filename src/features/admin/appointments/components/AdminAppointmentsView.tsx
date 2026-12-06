@@ -14,6 +14,7 @@ export type AdminAppointmentsViewProps = ReturnType<
 export default function AdminAppointmentsView({
   user,
   records,
+  isLoadingData,
   isFetching,
   setFilterData,
   applyFilters,
@@ -27,20 +28,15 @@ export default function AdminAppointmentsView({
   isLoading,
   doctorOptions,
   hasDoctorOptions,
-  areDoctorsLoading,
   AddItems,
   EditItems,
 }: AdminAppointmentsViewProps) {
   return (
     <>
       <div className="mt-5">
-        {(isFetching || areDoctorsLoading) && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
-        {hasDoctorOptions && (
           <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetching && !isLoadingData}
             columns={[
               { key: "id", label: "No." },
               { key: "doctor", label: "Doctor" },
@@ -52,12 +48,12 @@ export default function AdminAppointmentsView({
               { key: "action", label: "Actions" },
             ]}
             customAction={(item, setPopUp, tablePopup) => (
-              <ActionButtons
+              hasDoctorOptions ? <ActionButtons
                 item={item}
                 tablePopup={tablePopup}
                 setPopUp={setPopUp}
                 btns={["edit", "delete"]}
-              />
+              /> : null
             )}
             tablePopup={(item) => [
               {
@@ -88,7 +84,7 @@ export default function AdminAppointmentsView({
               },
             ]}
             panelTitle="All Appointments"
-            btnText="Add Appointment"
+            btnText={hasDoctorOptions ? "Add Appointment" : undefined}
             mainPopup={{
               popupTitle: "Add Appointment",
               PopupContent: (
@@ -120,7 +116,6 @@ export default function AdminAppointmentsView({
             filterAction={applyFilters}
             isPending={isLoading}
           />
-        )}
       </div>
     </>
   );

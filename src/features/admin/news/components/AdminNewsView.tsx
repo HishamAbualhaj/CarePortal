@@ -12,6 +12,7 @@ export type AdminNewsViewProps = ReturnType<typeof useAdminNews> & {
 };
 export default function AdminNewsView({
   records,
+  isLoadingData,
   isFetching,
   setFilterData,
   applyFilters,
@@ -29,21 +30,10 @@ export default function AdminNewsView({
 }: AdminNewsViewProps) {
   return (
     <>
-      <div className="bg-white py-3 flex justify-end px-5 shadow-main">
-        <Link
-          className="border p-2 px-5 rounded-md bg-blue-600 text-white transition hover:bg-blue-400"
-          href="/logout"
-        >
-          Logout
-        </Link>
-      </div>
       <div className="mt-5">
-        {isFetching && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
         <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetching && !isLoadingData}
           columns={[
             { key: "id", label: "No." },
             { key: "image_url", label: "Image" },

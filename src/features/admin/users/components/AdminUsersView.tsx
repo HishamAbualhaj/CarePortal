@@ -11,6 +11,7 @@ export type AdminUsersViewProps = ReturnType<typeof useAdminUsers> & {
 };
 export default function AdminUsersView({
   records,
+  isLoadingData,
   setFilterData,
   applyFilters,
   setFile,
@@ -29,12 +30,9 @@ export default function AdminUsersView({
   return (
     <>
       <div className="mt-5">
-        {isFetchingData && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
         <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetchingData && !isLoadingData}
           columns={[
             { key: "id", label: "No." },
             { key: "image_url", label: "Image" },

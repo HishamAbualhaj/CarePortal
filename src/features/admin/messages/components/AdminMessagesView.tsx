@@ -9,6 +9,7 @@ export type AdminMessagesViewProps = ReturnType<typeof useAdminMessages> & {
 };
 export default function AdminMessagesView({
   records,
+  isLoadingData,
   isFetching,
   setFilterData,
   applyFilters,
@@ -21,12 +22,9 @@ export default function AdminMessagesView({
   return (
     <>
       <div className="mt-5">
-        {isFetching && (
-          <div className="py-2 xl:px-10 px-5 text-xl animate-pulse">
-            Loading data ...
-          </div>
-        )}
         <AdminPanel
+          isLoadingData={isLoadingData}
+          isRefreshing={isFetching && !isLoadingData}
           columns={[
             { key: "id", label: "No." },
             { key: "patient", label: "Patient" },

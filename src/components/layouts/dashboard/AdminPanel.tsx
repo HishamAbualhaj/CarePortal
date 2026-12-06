@@ -19,6 +19,8 @@ function AdminPanel({
   data,
   filterContent,
   isPending,
+  isLoadingData = false,
+  isRefreshing = false,
   filterAction,
   setFilterData,
 }: adminPanelProps) {
@@ -51,7 +53,12 @@ function AdminPanel({
         <div className="bg-white p-5 pt-0 shadow-main rounded-2xl border border-gray-200">
           <div className="flex flex-col">
             <div className="flex flex-wrap gap-4 items-center justify-between py-5">
-              <div className="text-black font-bold text-xl">{panelTitle}</div>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="text-black font-bold text-xl">{panelTitle}</div>
+                <span aria-hidden="true" className="flex min-h-6 items-center gap-2 text-xs text-gray-600">
+                  {(isLoadingData || isRefreshing) && <><span className="h-2 w-2 rounded-full bg-blue-400 motion-safe:animate-pulse" />{isLoadingData ? "Loading records" : "Updating records"}</>}
+                </span>
+              </div>
 
               {btnText && (
                 <Button
@@ -85,6 +92,7 @@ function AdminPanel({
                     filterAction?.();
                   }}
                   text="Filter"
+                  disabled={isLoadingData || isRefreshing}
                 />
               </div>
             )}
@@ -95,10 +103,12 @@ function AdminPanel({
                 data={data}
                 tablePopup={tablePopup}
                 isPending={isPending}
+                isLoadingData={isLoadingData}
+                isRefreshing={isRefreshing}
               />
             </div>
             <div className="flex justify-between gap-4 border-t border-gray-200 pt-5 text-xs text-gray-600">
-              <span>{data.length} {data.length === 1 ? "record" : "records"}</span>
+              <span>{isLoadingData ? "Preparing records…" : `${data.length} ${data.length === 1 ? "record" : "records"}`}</span>
               <span>CarePortal management</span>
             </div>
           </div>

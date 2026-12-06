@@ -14,4 +14,6 @@ export interface tableProps {
   data: Record<string, any>;
   tablePopup?: (id?: Record<string, any>) => PopupProps[];
   isPending?: boolean;
+  isLoadingData?: boolean;
+  isRefreshing?: boolean;
 }

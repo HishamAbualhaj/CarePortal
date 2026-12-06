@@ -28,3 +28,33 @@ describe("table row numbers", () => {
     expect(records[0].id).toBe("2V8ZT88Nm2erxobstI9yBXQR1Ax2");
   });
 });
+
+describe("table loading states", () => {
+  const columns = [{ key: "id", label: "No." }, { key: "name", label: "Name" }];
+
+  it("shows placeholders instead of an empty result while the first request is pending", () => {
+    const html = renderToStaticMarkup(createElement(Table, {
+      columns, data: [], isLoadingData: true,
+    }));
+    expect(html).toContain('aria-busy="true"');
+    expect(html).toContain("Loading records.");
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).not.toContain("No records to display yet.");
+  });
+
+  it("keeps existing records visible during a refresh", () => {
+    const html = renderToStaticMarkup(createElement(Table, {
+      columns, data: [{ id: "original-id", name: "Existing user" }], isRefreshing: true,
+    }));
+    expect(html).toContain("Existing user");
+    expect(html).toContain("Updating records.");
+    expect(html).toContain('aria-busy="true"');
+    expect(html).not.toContain('aria-hidden="true"');
+  });
+
+  it("shows the empty result only after loading completes", () => {
+    const html = renderToStaticMarkup(createElement(Table, { columns, data: [] }));
+    expect(html).toContain("No records to display yet.");
+    expect(html).toContain('aria-busy="false"');
+  });
+});

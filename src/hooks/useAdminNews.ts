@@ -69,6 +69,7 @@ export default function useAdminNews() {
     user: list.user,
     records: list.records,
     isFetching: list.isFetching,
+    isLoadingData: list.isLoadingData,
     setFilterData: list.setFilterData,
     applyFilters: list.applyFilters,
     file,

@@ -11,11 +11,16 @@ export default function useResourceList<T>(
 ) {
   const user = useSession();
   const filters = useFilters(initialFilters);
+  const queryKey = key(user.user?.uid, filters.appliedFilters);
   const query = useQuery({
-    queryKey: key(user.user?.uid, filters.appliedFilters),
+    queryKey,
     queryFn: () => fetcher(filters.appliedFilters),
     select: (response) => response.msg,
     enabled: !!user.user,
+    // Retain rows across filter changes only within the same resource and session.
+    placeholderData: (previousData, previousQuery) =>
+      JSON.stringify(previousQuery?.queryKey.slice(0, -1)) ===
+      JSON.stringify(queryKey.slice(0, -1)) ? previousData : undefined,
   });
   const applyFilters = () => {
     if (
@@ -29,6 +34,7 @@ export default function useResourceList<T>(
     user,
     records: query.data ?? [],
     isFetching: query.isFetching,
+    isLoadingData: user.isPending || (!!user.user && query.isPending),
     isError: query.isError,
     setFilterData: filters.setFilterData,
     applyFilters,

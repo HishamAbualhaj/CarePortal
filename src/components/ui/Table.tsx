@@ -12,6 +12,8 @@ function Table({
   data,
   tablePopup,
   isPending,
+  isLoadingData = false,
+  isRefreshing = false,
 }: tableProps) {
   const [isPop, setPopUp] = useState<PopupProps | null>(null);
 
@@ -27,7 +29,10 @@ function Table({
           isPending={isPending}
         />
       )}
-      <div className="w-full overflow-x-auto rounded-xl border border-gray-200">
+      <span role="status" className="sr-only">
+        {isLoadingData ? "Loading records." : isRefreshing ? "Updating records." : ""}
+      </span>
+      <div aria-busy={isLoadingData || isRefreshing} className="w-full overflow-x-auto rounded-xl border border-gray-200">
       <table className="w-full border-collapse bg-white text-left text-[13px] [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-gray-200 [&_th]:bg-[#eff5f1] [&_th]:p-4 [&_th]:text-[11px] [&_th]:font-semibold [&_th]:tracking-wider [&_th]:whitespace-nowrap [&_th]:text-[#536b5e] [&_th]:uppercase [&_td]:max-w-[400px] [&_td]:border-b [&_td]:border-[#edf1ed] [&_td]:px-4 [&_td]:py-[17px] [&_td]:break-words [&_tbody_tr:hover]:bg-[#f7faf7]">
         <thead>
           <tr>
@@ -42,7 +47,22 @@ function Table({
           </tr>
         </thead>
         <tbody>
-          {Boolean(data.length) &&
+          {isLoadingData && Array.from({ length: 6 }, (_, rowIndex) => (
+            <tr key={`loading-${rowIndex}`} aria-hidden="true" className="motion-safe:animate-pulse">
+              {columns.map((column, columnIndex) => (
+                <td key={column.key}>
+                  {column.key === "image_url" ? (
+                    <div className="h-12 w-12 rounded-full bg-gray-200/70" />
+                  ) : column.key === "action" ? (
+                    <div className="flex gap-2"><div className="h-8 w-8 rounded-lg bg-gray-200/70" /><div className="h-8 w-8 rounded-lg bg-gray-200/70" /></div>
+                  ) : (
+                    <div className={`h-3 rounded-full bg-gray-200/70 ${column.key === "id" ? "w-5" : (rowIndex + columnIndex) % 2 ? "w-20" : "w-28"}`} />
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+          {!isLoadingData && Boolean(data.length) &&
             data?.map((item: Record<string, any>, rowIndex: number) => {
               const popup = tablePopup?.(item);
               return (
@@ -81,7 +101,7 @@ function Table({
         </tbody>
       </table>
       </div>
-      {!Boolean(data.length) && (
+      {!isLoadingData && !isRefreshing && !Boolean(data.length) && (
         <div className="rounded-xl border border-dashed border-gray-200 bg-white px-6 py-[50px] text-center text-sm text-gray-600">No records to display yet.</div>
       )}
     </>
