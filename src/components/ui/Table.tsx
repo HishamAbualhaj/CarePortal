@@ -43,17 +43,17 @@ function Table({
         </thead>
         <tbody>
           {Boolean(data.length) &&
-            data?.map((item: Record<string, any>, i: number) => {
+            data?.map((item: Record<string, any>, rowIndex: number) => {
               const popup = tablePopup?.(item);
               return (
-                <tr key={i}>
-                  {columns.map((col, i) =>
+                <tr key={item.id ?? rowIndex}>
+                  {columns.map((col) =>
                     col.key === "action" ? null : (
                       <td
-                        key={i}
+                        key={col.key}
                         className="text-wrap"
                       >
-                        {col.key === "image_url" ? (
+                        {col.key === "id" ? rowIndex + 1 : col.key === "image_url" ? (
                           item[col.key] ? (
                             <Image
                               alt="image"

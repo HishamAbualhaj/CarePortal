@@ -23,7 +23,7 @@ export default function AdminContactsView({
         )}
         <AdminPanel
           columns={[
-            { key: "id", label: "ID" },
+            { key: "id", label: "No." },
             { key: "patient", label: "Patient" },
             { key: "subject", label: "Subject" },
             { key: "message", label: "Message" },

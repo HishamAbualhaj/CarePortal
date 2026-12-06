@@ -36,7 +36,7 @@ export default function AdminUsersView({
         )}
         <AdminPanel
           columns={[
-            { key: "id", label: "ID" },
+            { key: "id", label: "No." },
             { key: "image_url", label: "Image" },
             { key: "name", label: "Name" },
             { key: "email", label: "Email" },

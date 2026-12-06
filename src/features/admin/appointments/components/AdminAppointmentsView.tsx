@@ -42,7 +42,7 @@ export default function AdminAppointmentsView({
         {hasDoctorOptions && (
           <AdminPanel
             columns={[
-              { key: "id", label: "ID" },
+              { key: "id", label: "No." },
               { key: "doctor", label: "Doctor" },
               { key: "patient", label: "Patient" },
               { key: "date", label: "Date" },

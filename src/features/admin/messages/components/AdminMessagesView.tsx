@@ -28,7 +28,7 @@ export default function AdminMessagesView({
         )}
         <AdminPanel
           columns={[
-            { key: "id", label: "ID" },
+            { key: "id", label: "No." },
             { key: "patient", label: "Patient" },
             { key: "doctor", label: "Doctor" },
             { key: "message", label: "Message" },

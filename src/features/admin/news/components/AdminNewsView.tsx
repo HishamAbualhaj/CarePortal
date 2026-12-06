@@ -45,7 +45,7 @@ export default function AdminNewsView({
         )}
         <AdminPanel
           columns={[
-            { key: "id", label: "ID" },
+            { key: "id", label: "No." },
             { key: "image_url", label: "Image" },
             { key: "title", label: "Title" },
             { key: "doctor", label: "Doctor" },
