@@ -5,6 +5,7 @@ export interface Response {
 }
 
 export type formUser = {
+  id?: string;
   image_url: string | null;
   name: string;
   email: string;
@@ -19,6 +20,7 @@ export type formUser = {
 };
 
 export type formDoctor = {
+  id?: string;
   image_url: string;
   name: string;
   email: string;
